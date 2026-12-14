@@ -94,7 +94,8 @@ function installer() {
 function col_(nom) { return COLONNES.indexOf(nom) + 1; }
 
 function config_() {
-  var vals = SpreadsheetApp.getActive().getSheetByName(ONGLET_CONFIG).getDataRange().getValues();
+  // getDisplayValues : garde les zéros devant (un code 0000 reste 0000)
+  var vals = SpreadsheetApp.getActive().getSheetByName(ONGLET_CONFIG).getDataRange().getDisplayValues();
   var c = {};
   vals.slice(1).forEach(function (r) { if (r[0]) c[String(r[0]).trim()] = String(r[1]).trim(); });
   return c;
@@ -102,14 +103,14 @@ function config_() {
 
 function equipe_() {
   var sh = SpreadsheetApp.getActive().getSheetByName(ONGLET_EQUIPE);
+  var pins = sh.getDataRange().getDisplayValues();
   return sh.getDataRange().getValues().slice(1)
-    .filter(function (r) { return r[0]; })
-    .map(function (r) {
+    .map(function (r, i) {
       return { nom: String(r[0]).trim(),
                role: /livr/i.test(String(r[1])) ? 'Livreur' : 'Closeuse',
-               pin: String(r[2]).trim(), whatsapp: String(r[3]),
+               pin: String(pins[i + 1][2]).trim(), whatsapp: String(r[3]),
                active: String(r[4]).toUpperCase() !== 'NON' };
-    });
+    }).filter(function (x) { return x.nom; });
 }
 
 function produits_() {
