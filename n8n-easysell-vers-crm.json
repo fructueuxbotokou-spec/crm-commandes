@@ -1,0 +1,36 @@
+{
+  "name": "Easy Sell (Google Sheet) -> CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [ { "mode": "everyMinute" } ] },
+        "documentId": { "__rl": true, "mode": "id", "value": "1AaysU59iFZ2wSnbROuoTqOIdIKKvlOpQh_xyyZFqQS0" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "EasySell" },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "name": "Nouvelle commande Easy Sell",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [ 0, 0 ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "COLLE_ICI_L_ADRESSE_DU_SERVEUR_CRM",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/plain",
+        "body": "={{ JSON.stringify({ action: 'commande', cle: 'COLLE_ICI_TA_CLE_WEBHOOK', commandes: [{ id: $json['Order ID'] || $json['ID'], date: $json['Date'], nom: $json['Full name'] || $json['Nom'], tel: $json['Phone'] || $json['Téléphone'], ville: $json['City'] || $json['Ville'], adresse: $json['Address'] || $json['Adresse'], produit: $json['Product name'] || $json['Produit'], qte: $json['Quantity'] || $json['Quantité'], montant: $json['Total'] || $json['Montant'] }] }) }}",
+        "options": { "redirect": { "redirect": { "followRedirects": true } } }
+      },
+      "name": "Envoyer au CRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [ 260, 0 ]
+    }
+  ],
+  "connections": {
+    "Nouvelle commande Easy Sell": { "main": [ [ { "node": "Envoyer au CRM", "type": "main", "index": 0 } ] ] }
+  }
+}

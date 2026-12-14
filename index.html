@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>CRM Commandes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --fond:#f5f6f8; --carte:#fff; --texte:#111827; --gris:#6b7280; --bord:#e5e7eb;
+          --vert:#15803d; --rouge:#b91c1c; --bleu:#1d4ed8; --orange:#c2410c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,Segoe UI,Roboto,sans-serif; background:var(--fond); color:var(--texte); font-size:15px; }
+  header { position:sticky; top:0; z-index:5; background:#111827; color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px; }
+  header b { flex:1; }
+  header button { background:#374151; color:#fff; border:0; border-radius:8px; padding:6px 10px; }
+  nav { display:flex; gap:6px; padding:10px 14px; overflow-x:auto; background:#fff; border-bottom:1px solid var(--bord); position:sticky; top:44px; z-index:4; }
+  nav button { border:1px solid var(--bord); background:#fff; border-radius:999px; padding:6px 12px; white-space:nowrap; }
+  nav button.actif { background:#111827; color:#fff; border-color:#111827; }
+  main { padding:12px 14px 60px; max-width:900px; margin:auto; }
+  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .ligne { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .petit { color:var(--gris); font-size:13px; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:999px; background:#eef2ff; color:var(--bleu); white-space:nowrap; }
+  .actions { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .actions a, .actions button { flex:1; text-align:center; text-decoration:none; border-radius:8px; padding:9px 6px; border:0; font-weight:600; font-size:14px; }
+  .appel { background:#dbeafe; color:var(--bleu); }
+  .wa { background:#dcfce7; color:var(--vert); }
+  select, input, textarea { width:100%; padding:8px; border:1px solid var(--bord); border-radius:8px; font:inherit; margin-top:6px; background:#fff; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:12px; }
+  .kpi .val { font-size:24px; font-weight:700; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--bord); }
+  th { color:var(--gris); font-weight:600; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  #login { max-width:320px; margin:80px auto; }
+  #login button { width:100%; margin-top:10px; padding:10px; border:0; border-radius:8px; background:#111827; color:#fff; font-weight:600; }
+  .msg { padding:10px; border-radius:8px; margin-bottom:10px; display:none; }
+  .err { background:#fee2e2; color:var(--rouge); }
+  .vide { text-align:center; color:var(--gris); padding:40px 0; }
+  details summary { cursor:pointer; color:var(--gris); font-size:13px; margin-top:8px; }
+  #installer { display:none; background:#15803d; }
+  .formpub { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .formpub button { grid-column:1/-1; padding:10px; border:0; border-radius:8px; background:#111827; color:#fff; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="login" class="carte">
+  <h3 style="margin-top:0">CRM Commandes</h3>
+  <div id="blocServeur">
+    <div class="petit">Adresse du serveur (donnée par le patron, une seule fois)</div>
+    <input id="serveur" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+  </div>
+  <div class="petit" style="margin-top:10px">Ton code d'accès</div>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')connexion()">
+  <button onclick="connexion()">Entrer</button>
+  <div id="loginErr" class="msg err"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header><b id="titre">CRM</b><button id="installer" onclick="installer()">Installer</button><button onclick="recharger()">↻</button><button onclick="deconnexion()">Sortir</button></header>
+  <nav id="onglets"></nav>
+  <main>
+    <div id="erreur" class="msg err"></div>
+    <div id="contenu"></div>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
