@@ -1,5 +1,5 @@
 // Garde l'interface en cache pour qu'elle s'ouvre vite, même avec un réseau faible.
-var CACHE = 'crm-v1';
+var CACHE = 'crm-v2';
 var FICHIERS = ['./', 'index.html', 'app.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
