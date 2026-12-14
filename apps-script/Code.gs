@@ -46,9 +46,10 @@ var CONFIG_DEFAUT = [
 
 /* ---------------- Installation ---------------- */
 
-function creerOnglet_(ss, nom, lignes) {
+function creerOnglet_(ss, nom, lignes, colTexte) {
   var sh = ss.getSheetByName(nom) || ss.insertSheet(nom);
   if (sh.getLastRow() === 0) {
+    if (colTexte) sh.getRange(1, colTexte, 500, 1).setNumberFormat('@'); // codes PIN en texte
     sh.getRange(1, 1, lignes.length, lignes[0].length).setValues(lignes);
     sh.getRange(1, 1, 1, lignes[0].length).setFontWeight('bold');
     sh.setFrozenRows(1);
@@ -66,13 +67,13 @@ function installer() {
     var regle = SpreadsheetApp.newDataValidation().requireValueInList(STATUTS, true).build();
     crm.getRange(2, col_('Statut'), 3000, 1).setDataValidation(regle);
   }
-  var conf = creerOnglet_(ss, ONGLET_CONFIG, CONFIG_DEFAUT);
+  var conf = creerOnglet_(ss, ONGLET_CONFIG, CONFIG_DEFAUT, 2);
   conf.setColumnWidth(2, 380).setColumnWidth(3, 420);
   creerOnglet_(ss, ONGLET_EQUIPE, [
     ['Nom', 'Rôle (Closeuse/Livreur)', 'PIN', 'WhatsApp', 'Active (OUI/NON)'],
     ['Closeuse 1', 'Closeuse', '1234', '', 'OUI'],
     ['Livreur 1', 'Livreur', '5678', '', 'OUI']
-  ]);
+  ], 3);
   creerOnglet_(ss, ONGLET_PRODUITS, [
     ['Produit (même nom que sur la boutique)', "Coût d'achat unitaire", 'Frais de livraison par colis', 'Stock reçu (total)', 'Alerte stock bas'],
     ['Exemple produit', 5000, 1000, 100, 10]
